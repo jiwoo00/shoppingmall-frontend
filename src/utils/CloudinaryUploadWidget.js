@@ -3,8 +3,8 @@ import { Button } from "react-bootstrap";
 import "../App.css";
 import "../common/style/common.style.css";
 
-const CLOUDNAME = process.env.REACT_APP_CLOUDINARY_CLOUD_NAME;
-const UPLOADPRESET = process.env.REACT_APP_CLOUDINARY_PRESET;
+const CLOUDNAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+const UPLOADPRESET = import.meta.env.VITE_CLOUDINARY_PRESET;
 
 class CloudinaryUploadWidget extends Component {
   componentDidMount() {

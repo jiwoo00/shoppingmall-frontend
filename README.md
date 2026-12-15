@@ -42,6 +42,7 @@
 ### FE
 * React
 * Redux-thunk
+* Vite
 ### BE
 * Nodejs
 * Express
@@ -49,3 +50,13 @@
 ### Devops
 * AWS beanstalk 
 * Netlify 
+
+## 개발 실행
+```bash
+npm install
+npm start
+```
+
+프로덕션 빌드는 `npm run build`, 빌드 결과 미리보기는 `npm run preview`로 실행합니다.
+
+환경 변수는 CRA의 `REACT_APP_` 접두사 대신 Vite의 `VITE_` 접두사를 사용합니다.
