@@ -8,6 +8,7 @@ import {
   clearError,
   createProduct,
   editProduct,
+  getProductList,
 } from "../../../features/product/productSlice";
 
 const InitialFormData = {
@@ -23,18 +24,21 @@ const InitialFormData = {
 
 const NewItemDialog = ({ mode, showDialog, setShowDialog }) => {
   const { error, success, selectedProduct } = useSelector(
-    (state) => state.product
+    (state) => state.product,
   );
   const [formData, setFormData] = useState(
-    mode === "new" ? { ...InitialFormData } : selectedProduct
+    mode === "new" ? { ...InitialFormData } : selectedProduct,
   );
   const [stock, setStock] = useState([]);
   const dispatch = useDispatch();
   const [stockError, setStockError] = useState(false);
 
   useEffect(() => {
-    if (success) setShowDialog(false);
-  }, [success]);
+    if (success) {
+      setShowDialog(false);
+      dispatch(getProductList({ page: 1, name: "" }));
+    }
+  }, [success, dispatch, setShowDialog]);
 
   useEffect(() => {
     if (error || !success) {
@@ -57,46 +61,69 @@ const NewItemDialog = ({ mode, showDialog, setShowDialog }) => {
   }, [showDialog]);
 
   const handleClose = () => {
-    //모든걸 초기화시키고;
-    // 다이얼로그 닫아주기
+    setFormData({ ...InitialFormData });
+    setStock([]);
+    setShowDialog(false);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    //재고를 입력했는지 확인, 아니면 에러
-    // 재고를 배열에서 객체로 바꿔주기
-    // [['M',2]] 에서 {M:2}로
-    if (mode === "new") {
-      //새 상품 만들기
-    } else {
-      // 상품 수정하기
+    console.log("formdata", formData);
+    if (stock.length === 0) return setStockError(true);
+    const totalstock = stock.reduce((total, item) => {
+      return { ...total, [item[0]]: parseInt(item[1]) };
+    }, {});
+
+    try {
+      if (mode === "new") {
+        await dispatch(
+          createProduct({ ...formData, stock: totalstock }),
+        ).unwrap();
+      } else {
+        await dispatch(
+          editProduct({
+            ...formData,
+            stock: totalstock,
+            id: selectedProduct._id,
+          }),
+        ).unwrap();
+      }
+      setShowDialog(false);
+      dispatch(getProductList({ page: 1, name: "" }));
+    } catch (error) {
+      console.log(error);
     }
   };
 
   const handleChange = (event) => {
-    //form에 데이터 넣어주기
+    const { id, value } = event.target;
+    setFormData({ ...formData, [id]: value });
   };
 
   const addStock = () => {
-    //재고타입 추가시 배열에 새 배열 추가
+    setStock([...stock, []]);
   };
 
   const deleteStock = (idx) => {
-    //재고 삭제하기
+    setStock((prevStock) => prevStock.filter((_, i) => i !== idx));
   };
 
   const handleSizeChange = (value, index) => {
-    //  재고 사이즈 변환하기
+    const newStock = [...stock];
+    newStock[index][0] = value;
+    setStock(newStock);
   };
 
   const handleStockChange = (value, index) => {
-    //재고 수량 변환하기
+    const newStock = [...stock];
+    newStock[index][1] = value;
+    setStock(newStock);
   };
 
   const onHandleCategory = (event) => {
     if (formData.category.includes(event.target.value)) {
       const newCategory = formData.category.filter(
-        (item) => item !== event.target.value
+        (item) => item !== event.target.value,
       );
       setFormData({
         ...formData,
@@ -111,7 +138,7 @@ const NewItemDialog = ({ mode, showDialog, setShowDialog }) => {
   };
 
   const uploadImage = (url) => {
-    //이미지 업로드
+    setFormData({ ...formData, image: url });
   };
 
   return (
@@ -193,7 +220,7 @@ const NewItemDialog = ({ mode, showDialog, setShowDialog }) => {
                         inValid={true}
                         value={item.toLowerCase()}
                         disabled={stock.some(
-                          (size) => size[0] === item.toLowerCase()
+                          (size) => size[0] === item.toLowerCase(),
                         )}
                         key={index}
                       >

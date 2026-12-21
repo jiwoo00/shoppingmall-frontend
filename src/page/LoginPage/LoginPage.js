@@ -66,21 +66,22 @@ const Login = () => {
               Login
             </Button>
             <div>
-              아직 계정이 없으세요?<Link to="/register">회원가입 하기</Link>{" "}
+              아직 계정이 없으세요?
+              <Link to="/register">회원가입 하기</Link>{" "}
             </div>
           </div>
 
           <div className="text-align-center mt-2">
             <p>-외부 계정으로 로그인하기-</p>
             <div className="display-center">
-              <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+              {/* <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
                 <GoogleLogin
                   onSuccess={handleGoogleLogin}
                   onError={() => {
                     console.log("Login Failed");
                   }}
                 />
-              </GoogleOAuthProvider>
+              </GoogleOAuthProvider> */}
             </div>
           </div>
         </Form>

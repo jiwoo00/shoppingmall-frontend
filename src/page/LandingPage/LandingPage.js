@@ -15,7 +15,7 @@ const LandingPage = () => {
     dispatch(
       getProductList({
         name,
-      })
+      }),
     );
   }, [query]);
 
