@@ -64,6 +64,7 @@ const NewItemDialog = ({ mode, showDialog, setShowDialog }) => {
     setFormData({ ...InitialFormData });
     setStock([]);
     setShowDialog(false);
+    setStockError(false);
   };
 
   const handleSubmit = async (event) => {
@@ -79,6 +80,7 @@ const NewItemDialog = ({ mode, showDialog, setShowDialog }) => {
         await dispatch(
           createProduct({ ...formData, stock: totalstock }),
         ).unwrap();
+        setStockError(false);
       } else {
         await dispatch(
           editProduct({
@@ -87,6 +89,7 @@ const NewItemDialog = ({ mode, showDialog, setShowDialog }) => {
             id: selectedProduct._id,
           }),
         ).unwrap();
+        setStockError(false);
       }
       setShowDialog(false);
       dispatch(getProductList({ page: 1, name: "" }));

@@ -2,13 +2,12 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import api from "../../utils/api";
 import { showToastMessage } from "../common/uiSlice";
 
-// 비동기 액션 생성
 export const getProductList = createAsyncThunk(
+  // 비동기 액션 생성
   "products/getProductList",
   async (query, { rejectWithValue }) => {
     try {
       const response = await api.get("/product", { params: { ...query } });
-      if (response.status !== 200) throw new Error(response.error);
       return response.data;
     } catch (error) {
       rejectWithValue(error.error);
@@ -21,7 +20,6 @@ export const getProductDetail = createAsyncThunk(
   async (id, { rejectWithValue }) => {
     try {
       const response = await api.get(`/product/${id}`);
-      if (response.status !== 200) throw new Error(response.error);
       return response.data.data;
     } catch (error) {
       const message =
@@ -37,7 +35,6 @@ export const createProduct = createAsyncThunk(
   async (formData, { dispatch, rejectWithValue }) => {
     try {
       const responsse = await api.post("/product", formData);
-      if (responsse.status !== 200) throw new Error(responsse.error);
       dispatch(
         showToastMessage({ message: "상품 생성 완료", status: "success" }),
       );
@@ -78,7 +75,6 @@ export const editProduct = createAsyncThunk(
   async ({ id, ...formData }, { dispatch, rejectWithValue }) => {
     try {
       const response = await api.put(`/product/${id}`, formData);
-      if (response.status !== 200) throw new Error(response.error);
       console.log("rrrr", response);
       return response.data.data;
     } catch (error) {
