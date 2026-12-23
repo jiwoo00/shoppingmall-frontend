@@ -55,7 +55,7 @@ export const registerUser = createAsyncThunk(
       console.log("error", error);
       dispatch(
         showToastMessage({
-          message: "회원가입을 실패했습니다",
+          message: error.error,
           status: "error",
         }),
       );
